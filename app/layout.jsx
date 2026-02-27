@@ -1,0 +1,25 @@
+import Script from 'next/script';
+import './globals.css';
+import AnalyticsGate from './components/AnalyticsGate';
+
+export const metadata = {
+  title: '基估宝',
+  description: '输入基金编号添加基金，实时显示估值与前10重仓'
+};
+
+export default function RootLayout({ children }) {
+  const GA_ID = 'G-PD2JWJHVEM'; // 请在此处替换您的 Google Analytics ID
+
+  return (
+    <html lang="zh-CN">
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" />
+      </head>
+      <body style={{ fontFamily: '"LXGW WenKai Screen", sans-serif' }}>
+        <AnalyticsGate GA_ID={GA_ID} />
+        {children}
+      </body>
+    </html>
+  );
+}
